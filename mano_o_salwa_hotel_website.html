@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mano O Salwa Hotel | Luxury Stay in Ratanpur</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fbf7ee',
+                            100: '#f4ebd8',
+                            200: '#e8d4af',
+                            300: '#dcbc83',
+                            400: '#cf9f5a',
+                            500: '#c58e3b',
+                            600: '#b07930',
+                            700: '#925f28',
+                            800: '#784d25',
+                            900: '#634021',
+                        },
+                        dark luxury: {
+                            900: '#0f1115',
+                            800: '#171a21',
+                            700: '#212630'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #171a21; }
+        ::-webkit-scrollbar-thumb { background: #c58e3b; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-[#0f1115] text-gray-100 antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#0f1115]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center shadow-lg shadow-gold-500/20">
+                    <i class="fa-solid fa-hotel text-white text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-playfair text-xl sm:text-2xl font-bold tracking-wider text-white">Mano O Salwa</span>
+                    <span class="block text-[10px] uppercase tracking-widest text-gold-400 font-semibold">Hotel & Resort • Ratanpur</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#home" class="text-gold-400 hover:text-gold-300 transition">Home</a>
+                <a href="#rooms" class="text-gray-300 hover:text-gold-400 transition">Rooms & Suites</a>
+                <a href="#dining" class="text-gray-300 hover:text-gold-400 transition">Restaurant</a>
+                <a href="#facilities" class="text-gray-300 hover:text-gold-400 transition">Facilities</a>
+                <a href="#gallery" class="text-gray-300 hover:text-gold-400 transition">Gallery</a>
+                <a href="#about" class="text-gray-300 hover:text-gold-400 transition">About Us</a>
+                <a href="#contact" class="text-gray-300 hover:text-gold-400 transition">Contact</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="hidden lg:flex items-center space-x-4">
+                <button onclick="openModal('authModal')" class="text-sm text-gray-300 hover:text-gold-400 font-medium px-3 py-2 transition">
+                    <i class="fa-regular fa-user mr-1"></i> Sign In
+                </button>
+                <button onclick="scrollToSection('booking')" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-medium text-sm px-5 py-2.5 rounded-full shadow-lg shadow-gold-500/25 transition transform hover:-translate-y-0.5">
+                    Book Now
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-gold-400 text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#171a21] border-b border-white/10 px-6 py-4 space-y-3">
+            <a href="#home" class="block text-gold-400 font-medium py-1">Home</a>
+            <a href="#rooms" class="block text-gray-300 hover:text-gold-400 py-1">Rooms & Suites</a>
+            <a href="#dining" class="block text-gray-300 hover:text-gold-400 py-1">Restaurant</a>
+            <a href="#facilities" class="block text-gray-300 hover:text-gold-400 py-1">Facilities</a>
+            <a href="#gallery" class="block text-gray-300 hover:text-gold-400 py-1">Gallery</a>
+            <a href="#about" class="block text-gray-300 hover:text-gold-400 py-1">About Us</a>
+            <a href="#contact" class="block text-gray-300 hover:text-gold-400 py-1">Contact</a>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                <button onclick="openModal('authModal')" class="text-sm text-gray-300 hover:text-gold-400 font-medium">Sign In</button>
+                <button onclick="scrollToSection('booking')" class="bg-gold-500 text-white px-4 py-2 rounded-full text-sm font-medium">Book Now</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=80" alt="Mano O Salwa Hotel Luxury Exterior" class="w-full h-full object-cover object-center transform scale-105 animate-pulse duration-10000">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f1115] via-transparent to-black/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12">
+            <div class="inline-flex items-center space-x-2 bg-gold-500/10 border border-gold-500/30 px-4 py-1.5 rounded-full mb-6 backdrop-blur-md">
+                <i class="fa-solid fa-star text-gold-400 text-xs"></i>
+                <span class="text-xs uppercase tracking-widest text-gold-300 font-semibold">Ratanpur's Premier Luxury Destination</span>
+                <i class="fa-solid fa-star text-gold-400 text-xs"></i>
+            </div>
+            
+            <h1 class="font-playfair text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6 leading-tight">
+                Experience Royal Comfort at <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600">Mano O Salwa</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-gray-300 mb-10 font-light">
+                Immerse yourself in world-class hospitality, opulent suites, exquisite dining, and serene surroundings in the heart of Ratanpur.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <button onclick="scrollToSection('rooms')" class="w-full sm:w-auto bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-semibold px-8 py-4 rounded-full shadow-xl shadow-gold-500/30 transition transform hover:-translate-y-1">
+                    Explore Luxury Rooms
+                </button>
+                <button onclick="scrollToSection('booking')" class="w-full sm:w-auto bg-white/10 hover:bg-white/25 text-white font-semibold px-8 py-4 rounded-full backdrop-blur-md border border-white/20 transition">
+                    Book Your Stay Now
+                </button>
+            </div>
+
+            <!-- Quick Availability Bar / Widget -->
+            <div class="max-w-4xl mx-auto bg-[#171a21]/90 border border-gold-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl backdrop-blur-md text-left">
+                <form id="quickBookingForm" onsubmit="handleQuickBooking(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5"><i class="fa-regular fa-calendar-days mr-1"></i> Check-in Date</label>
+                        <input type="date" id="checkIn" required class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5"><i class="fa-regular fa-calendar-days mr-1"></i> Check-out Date</label>
+                        <input type="date" id="checkOut" required class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5"><i class="fa-solid fa-user-group mr-1"></i> Guests & Rooms</label>
+                        <select id="guestsSelect" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                            <option value="1">1 Adult, 1 Room</option>
+                            <option value="2" selected>2 Adults, 1 Room</option>
+                            <option value="3">3 Adults, 1 Suite</option>
+                            <option value="4">Family (4+ Guests)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition text-sm uppercase tracking-wider">
+                            Check Availability
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms & Suites Section -->
+    <section id="rooms" class="py-24 bg-[#171a21]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-400 text-sm uppercase tracking-widest font-semibold block mb-2">Accommodations</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold text-white mb-4">Rooms & Suites</h2>
+                <p class="text-gray-400">Designed for ultimate relaxation with plush bedding, modern amenities, and breathtaking views of Ratanpur.</p>
+            </div>
+
+            <!-- Room Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Room 1 -->
+                <div class="bg-[#0f1115] rounded-2xl overflow-hidden border border-white/10 group hover:border-gold-500/50 transition duration-300 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Deluxe King Room" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-gold-400 font-semibold text-sm border border-gold-500/30">
+                                ₹4,500 <span class="text-xs font-normal text-gray-300">/ night</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-playfair text-2xl font-bold text-white mb-2">Deluxe King Room</h3>
+                            <p class="text-gray-400 text-sm mb-4">Spacious room featuring a plush king-sized bed, city view, high-speed Wi-Fi, and executive work desk.</p>
+                            <div class="flex flex-wrap gap-2 mb-6 text-xs text-gold-300">
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-wifi mr-1"></i> Free Wi-Fi</span>
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-snowflake mr-1"></i> AC</span>
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-mug-hot mr-1"></i> Breakfast</span>
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-tv mr-1"></i> 55" TV</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="selectRoom('Deluxe King Room', 4500)" class="w-full bg-white/10 hover:bg-gold-500 hover:text-white text-gold-400 font-semibold py-3 rounded-xl border border-gold-500/30 transition text-sm">
+                            Book This Room
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="bg-[#0f1115] rounded-2xl overflow-hidden border border-white/10 group hover:border-gold-500/50 transition duration-300 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Executive Suite" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-gold-400 font-semibold text-sm border border-gold-500/30">
+                                ₹7,800 <span class="text-xs font-normal text-gray-300">/ night</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-playfair text-2xl font-bold text-white mb-2">Executive Suite</h3>
+                            <p class="text-gray-400 text-sm mb-4">Luxurious suite with a separate living area, bathtub, premium bath essentials, and panoramic views.</p>
+                            <div class="flex flex-wrap gap-2 mb-6 text-xs text-gold-300">
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-bath mr-1"></i> Bathtub</span>
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-couch mr-1"></i> Living Area</span>
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-mug-hot mr-1"></i> Free Breakfast</span>
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-wifi mr-1"></i> Wi-Fi</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="selectRoom('Executive Suite', 7800)" class="w-full bg-white/10 hover:bg-gold-500 hover:text-white text-gold-400 font-semibold py-3 rounded-xl border border-gold-500/30 transition text-sm">
+                            Book This Room
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="bg-[#0f1115] rounded-2xl overflow-hidden border border-white/10 group hover:border-gold-500/50 transition duration-300 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Royal Presidential Suite" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-gold-400 font-semibold text-sm border border-gold-500/30">
+                                ₹12,500 <span class="text-xs font-normal text-gray-300">/ night</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-playfair text-2xl font-bold text-white mb-2">Presidential Suite</h3>
+                            <p class="text-gray-400 text-sm mb-4">The epitome of luxury with master bedroom, dining space, private jacuzzi, and 24/7 butler service.</p>
+                            <div class="flex flex-wrap gap-2 mb-6 text-xs text-gold-300">
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-hot-tub-person mr-1"></i> Jacuzzi</span>
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-user-tie mr-1"></i> Butler Service</span>
+                                <span class="bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20"><i class="fa-solid fa-utensils mr-1"></i> All-Inclusive</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="selectRoom('Presidential Suite', 12500)" class="w-full bg-white/10 hover:bg-gold-500 hover:text-white text-gold-400 font-semibold py-3 rounded-xl border border-gold-500/30 transition text-sm">
+                            Book This Room
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking & Reservation Section -->
+    <section id="booking" class="py-24 bg-[#0f1115]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-[#171a21] border border-gold-500/30 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-gold-400 text-sm uppercase tracking-widest font-semibold block mb-2">Reservation</span>
+                    <h2 class="font-playfair text-3xl sm:text-4xl font-bold text-white mb-4">Book Your Stay Online</h2>
+                    <p class="text-gray-400 text-sm">Fill in your details below to secure your room at Mano O Salwa Hotel instantly.</p>
+                </div>
+
+                <form id="mainBookingForm" onsubmit="handleMainBooking(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">Full Name</label>
+                            <input type="text" id="bookName" required placeholder="Enter your full name" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">Email Address</label>
+                            <input type="email" id="bookEmail" required placeholder="Enter your email" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" id="bookPhone" required placeholder="Enter your phone number" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">Select Room Type</label>
+                            <select id="bookRoomType" required class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                                <option value="Deluxe King Room">Deluxe King Room (₹4,500/night)</option>
+                                <option value="Executive Suite">Executive Suite (₹7,800/night)</option>
+                                <option value="Presidential Suite">Presidential Suite (₹12,500/night)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">Check-in Date</label>
+                            <input type="date" id="bookCheckIn" required class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">Check-out Date</label>
+                            <input type="date" id="bookCheckOut" required class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">Special Requests (Optional)</label>
+                        <textarea id="bookRequests" rows="3" placeholder="Airport pickup, dietary preferences, anniversary setup..." class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500"></textarea>
+                    </div>
+
+                    <div class="text-center pt-4">
+                        <button type="submit" class="w-full sm:w-auto bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-bold px-12 py-4 rounded-xl shadow-xl shadow-gold-500/30 transition uppercase tracking-wider text-sm">
+                            Confirm & Book Stay
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant & Dining Section -->
+    <section id="dining" class="py-24 bg-[#171a21]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <span class="text-gold-400 text-sm uppercase tracking-widest font-semibold block mb-2">Culinary Excellence</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold text-white mb-6">Mano O Salwa Restaurant</h2>
+                    <p class="text-gray-300 mb-6 font-light">
+                        Indulge in a royal feast at our multi-cuisine restaurant. From authentic traditional delicacies to continental masterpieces prepared by expert master chefs, every meal is an unforgettable experience.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-sm text-gold-300 mb-8">
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i> <span>Breakfast Buffet</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i> <span>Rooftop Dining</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i> <span>24/7 Room Service</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i> <span>Private Dining Rooms</span></div>
+                    </div>
+                </div>
+                <div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Restaurant Dining" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Menu Highlights -->
+            <div class="bg-[#0f1115] border border-white/10 rounded-2xl p-8 sm:p-10 shadow-xl">
+                <h3 class="font-playfair text-2xl font-bold text-white text-center mb-8">Featured Menu Specialties</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                        <div>
+                            <h4 class="font-semibold text-white">Mano O Salwa Special Mutton Biryani</h4>
+                            <p class="text-xs text-gray-400">Slow-cooked aromatic basmati rice with tender spiced mutton.</p>
+                        </div>
+                        <span class="text-gold-400 font-bold">₹550</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                        <div>
+                            <h4 class="font-semibold text-white">Shahi Paneer Malaiwala</h4>
+                            <p class="text-xs text-gray-400">Cottage cheese in rich cashew nut and cream gravy.</p>
+                        </div>
+                        <span class="text-gold-400 font-bold">₹420</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                        <div>
+                            <h4 class="font-semibold text-white">Tandoori Platter Royal</h4>
+                            <p class="text-xs text-gray-400">Assortment of chicken tikka, seekh kebabs, and paneer tikka.</p>
+                        </div>
+                        <span class="text-gold-400 font-bold">₹690</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                        <div>
+                            <h4 class="font-semibold text-white">Saffron Shahi Tukda</h4>
+                            <p class="text-xs text-gray-400">Crispy fried bread soaked in saffron syrup topped with rabri.</p>
+                        </div>
+                        <span class="text-gold-400 font-bold">₹250</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities & Amenities Section -->
+    <section id="facilities" class="py-24 bg-[#0f1115]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-400 text-sm uppercase tracking-widest font-semibold block mb-2">World-Class Services</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold text-white mb-4">Hotel Amenities & Facilities</h2>
+                <p class="text-gray-400">Everything you need for an indulgent, relaxing, and hassle-free stay.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Facility 1 -->
+                <div class="bg-[#171a21] border border-white/10 p-8 rounded-2xl hover:border-gold-500/50 transition duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 text-2xl mb-6 border border-gold-500/20">
+                        <i class="fa-solid fa-person-swimming"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-white mb-3">Swimming Pool</h3>
+                    <p class="text-gray-400 text-sm">Crystal-clear temperature-controlled infinity pool with lounging deck and poolside refreshments.</p>
+                </div>
+
+                <!-- Facility 2 -->
+                <div class="bg-[#171a21] border border-white/10 p-8 rounded-2xl hover:border-gold-500/50 transition duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 text-2xl mb-6 border border-gold-500/20">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-white mb-3">Luxury Spa & Wellness</h3>
+                    <p class="text-gray-400 text-sm">Rejuvenate your mind and body with therapeutic massages, steam baths, and wellness treatments.</p>
+                </div>
+
+                <!-- Facility 3 -->
+                <div class="bg-[#171a21] border border-white/10 p-8 rounded-2xl hover:border-gold-500/50 transition duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 text-2xl mb-6 border border-gold-500/20">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-white mb-3">Fitness Centre</h3>
+                    <p class="text-gray-400 text-sm">State-of-the-art gym equipped with modern cardiovascular and strength training equipment.</p>
+                </div>
+
+                <!-- Facility 4 -->
+                <div class="bg-[#171a21] border border-white/10 p-8 rounded-2xl hover:border-gold-500/50 transition duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 text-2xl mb-6 border border-gold-500/20">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-white mb-3">Valet Parking & Transfer</h3>
+                    <p class="text-gray-400 text-sm">Secure parking with 24/7 valet service and airport/station transfer options available.</p>
+                </div>
+
+                <!-- Facility 5 -->
+                <div class="bg-[#171a21] border border-white/10 p-8 rounded-2xl hover:border-gold-500/50 transition duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 text-2xl mb-6 border border-gold-500/20">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-white mb-3">Banquet & Event Halls</h3>
+                    <p class="text-gray-400 text-sm">Grand banquet halls perfect for weddings, corporate conferences, and social celebrations.</p>
+                </div>
+
+                <!-- Facility 6 -->
+                <div class="bg-[#171a21] border border-white/10 p-8 rounded-2xl hover:border-gold-500/50 transition duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 text-2xl mb-6 border border-gold-500/20">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-white mb-3">24/7 Concierge & Security</h3>
+                    <p class="text-gray-400 text-sm">Dedicated concierge team and advanced security systems to ensure a safe and comfortable stay.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-24 bg-[#171a21]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-400 text-sm uppercase tracking-widest font-semibold block mb-2">Visual Tour</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold text-white mb-4">Photo Gallery</h2>
+                <p class="text-gray-400">Take a glimpse into the timeless elegance and luxury of Mano O Salwa Hotel.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="relative h-72 rounded-2xl overflow-hidden group shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Hotel Exterior" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-playfair text-lg">Grand Exterior View</span>
+                    </div>
+                </div>
+                <div class="relative h-72 rounded-2xl overflow-hidden group shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80" alt="Lobby" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-playfair text-lg">Opulent Lobby Reception</span>
+                    </div>
+                </div>
+                <div class="relative h-72 rounded-2xl overflow-hidden group shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80" alt="Swimming Pool" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-playfair text-lg">Swimming Pool Deck</span>
+                    </div>
+                </div>
+                <div class="relative h-72 rounded-2xl overflow-hidden group shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Luxury Bedroom" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-playfair text-lg">Deluxe Suite Room</span>
+                    </div>
+                </div>
+                <div class="relative h-72 rounded-2xl overflow-hidden group shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Fine Dining" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-playfair text-lg">Fine Dining Restaurant</span>
+                    </div>
+                </div>
+                <div class="relative h-72 rounded-2xl overflow-hidden group shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Spa" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-playfair text-lg">Relaxation Spa Room</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-[#0f1115]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative h-[450px] rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=80" alt="About Mano O Salwa Hotel" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="text-gold-400 text-sm uppercase tracking-widest font-semibold block mb-2">Our Heritage</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold text-white mb-6">Welcome to Mano O Salwa Hotel in Ratanpur</h2>
+                    <p class="text-gray-300 mb-6 font-light leading-relaxed">
+                        Nestled in the historic and serene town of Ratanpur, Mano O Salwa Hotel stands as a beacon of unmatched hospitality and architectural elegance. Established with a vision to provide guests with a royal retreat, we blend timeless traditional warmth with ultra-modern luxury.
+                    </p>
+                    <p class="text-gray-400 mb-8 font-light leading-relaxed">
+                        Whether you are visiting for spiritual pilgrimage, leisure, or business conventions, our dedicated staff ensures every single moment of your stay is nothing short of perfection.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 border-t border-white/10 pt-6">
+                        <div>
+                            <span class="font-playfair text-3xl font-bold text-gold-400 block">50+</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Luxury Rooms</span>
+                        </div>
+                        <div>
+                            <span class="font-playfair text-3xl font-bold text-gold-400 block">15+</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Years Experience</span>
+                        </div>
+                        <div>
+                            <span class="font-playfair text-3xl font-bold text-gold-400 block">10k+</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Happy Guests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="py-24 bg-[#171a21]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-400 text-sm uppercase tracking-widest font-semibold block mb-2">Testimonials</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold text-white mb-4">What Our Guests Say</h2>
+                <p class="text-gray-400">Read genuine reviews from guests who experienced our hospitality.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-[#0f1115] border border-white/10 p-8 rounded-2xl shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold-400 space-x-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm italic mb-6">"An absolute gem in Ratanpur! The rooms are exceptionally clean, spacious, and luxurious. The restaurant serves the best Mughlai cuisine ever. Highly recommended!"</p>
+                    </div>
+                    <div class="flex items-center space-x-4 border-t border-white/10 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 font-bold flex items-center justify-center">R</div>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Rajesh Sharma</h4>
+                            <span class="text-xs text-gray-400">Verified Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-[#0f1115] border border-white/10 p-8 rounded-2xl shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold-400 space-x-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm italic mb-6">"Stayed in the Executive Suite for 3 nights. The hospitality and staff promptness is top-notch. The swimming pool and spa made our vacation truly relaxing."</p>
+                    </div>
+                    <div class="flex items-center space-x-4 border-t border-white/10 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 font-bold flex items-center justify-center">P</div>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Priya Verma</h4>
+                            <span class="text-xs text-gray-400">Verified Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-[#0f1115] border border-white/10 p-8 rounded-2xl shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold-400 space-x-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm italic mb-6">"The best hotel in Ratanpur without a doubt. Beautiful architecture, polite staff, and very close to major attractions. Will definitely return!"</p>
+                    </div>
+                    <div class="flex items-center space-x-4 border-t border-white/10 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 font-bold flex items-center justify-center">A</div>
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Amitabh Sen</h4>
+                            <span class="text-xs text-gray-400">Verified Guest</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us & Location Section -->
+    <section id="contact" class="py-24 bg-[#0f1115]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-400 text-sm uppercase tracking-widest font-semibold block mb-2">Get in Touch</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold text-white mb-4">Contact Mano O Salwa Hotel</h2>
+                <p class="text-gray-400">We are always here to assist you with bookings, inquiries, and special requests.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Info & Form -->
+                <div class="bg-[#171a21] border border-white/10 p-8 sm:p-10 rounded-3xl shadow-xl">
+                    <h3 class="font-playfair text-2xl font-bold text-white mb-6">Send Us a Message</h3>
+                    <form onsubmit="handleContactForm(event)" class="space-y-4">
+                        <div>
+                            <input type="text" required placeholder="Your Name" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <input type="email" required placeholder="Your Email" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <input type="tel" required placeholder="Your Phone Number" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <textarea required rows="4" placeholder="Your Message or Inquiry..." class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-gold-500/20 transition text-sm uppercase tracking-wider">
+                            Send Message
+                        </button>
+                    </form>
+
+                    <div class="mt-8 pt-8 border-t border-white/10 space-y-4 text-sm text-gray-300">
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+                            <span>Main Road, Ratanpur, Chhattisgarh, India</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-gold-400"></i>
+                            <span>+91 98765 43210 / +91 91234 56789</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-gold-400"></i>
+                            <span>reservations@manoosalwahotel.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Location -->
+                <div class="bg-[#171a21] border border-white/10 p-4 rounded-3xl shadow-xl flex flex-col justify-between">
+                    <div class="mb-4 px-4 pt-2">
+                        <h3 class="font-playfair text-xl font-bold text-white mb-1"><i class="fa-solid fa-map-location-dot text-gold-400 mr-2"></i> Our Location in Ratanpur</h3>
+                        <p class="text-xs text-gray-400">Easily accessible from major transit points in Ratanpur.</p>
+                    </div>
+                    <div class="w-full h-[400px] rounded-2xl overflow-hidden border border-white/10">
+                        <!-- Embedded Google Map centered on Ratanpur -->
+                        <iframe width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14876.735232777328!2d82.1645!3d22.3089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2839958c24cf1f%3A0x8677c73bdf2d060!2sRatanpur%2C%25 Chhattisgarh%25 495442!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Call & WhatsApp Buttons -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/919876543210?text=Hello%20Mano%20O%20Salwa%20Hotel,%20I%20would%20like%20to%20inquire%20about%20room%20availability." target="_blank" class="w-14 h-14 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center shadow-2xl transition transform hover:scale-110 text-2xl" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <!-- Call Now Button -->
+        <a href="tel:+919876543210" class="w-14 h-14 bg-gold-500 hover:bg-gold-600 text-white rounded-full flex items-center justify-center shadow-2xl transition transform hover:scale-110 text-xl" title="Call Us Now">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0c10] border-t border-white/10 pt-16 pb-12 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-hotel text-white text-sm"></i>
+                    </div>
+                    <span class="font-playfair text-xl font-bold text-white">Mano O Salwa</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-6 leading-relaxed">
+                    The ultimate luxury hotel and dining destination in Ratanpur, offering exceptional comfort, royal hospitality, and memorable stays.
+                </p>
+                <div class="flex space-x-4 text-gold-400">
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold-500 hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-playfair text-white text-base font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#home" class="hover:text-gold-400 transition">Home</a></li>
+                    <li><a href="#rooms" class="hover:text-gold-400 transition">Rooms & Suites</a></li>
+                    <li><a href="#dining" class="hover:text-gold-400 transition">Restaurant Menu</a></li>
+                    <li><a href="#facilities" class="hover:text-gold-400 transition">Hotel Facilities</a></li>
+                    <li><a href="#about" class="hover:text-gold-400 transition">About Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-playfair text-white text-base font-semibold mb-4">Our Rooms</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#rooms" class="hover:text-gold-400 transition">Deluxe King Room (₹4,500)</a></li>
+                    <li><a href="#rooms" class="hover:text-gold-400 transition">Executive Suite (₹7,800)</a></li>
+                    <li><a href="#rooms" class="hover:text-gold-400 transition">Presidential Suite (₹12,500)</a></li>
+                    <li><a href="#booking" class="hover:text-gold-400 transition">Check Room Availability</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-playfair text-white text-base font-semibold mb-4">Newsletter</h4>
+                <p class="text-xs text-gray-400 mb-4">Subscribe to receive exclusive offers and seasonal discounts.</p>
+                <form onsubmit="handleNewsletter(event)" class="space-y-2">
+                    <input type="email" required placeholder="Your email address" class="w-full bg-[#171a21] border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
+                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-white font-medium py-2.5 rounded-xl transition text-xs uppercase tracking-wider">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+            <p>&copy; 2026 Mano O Salwa Hotel, Ratanpur. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-gold-400 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-gold-400 transition">Terms of Service</a>
+                <a href="#" class="hover:text-gold-400 transition">Cancellation Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal (Login / Sign Up) -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#171a21] border border-gold-500/30 rounded-3xl max-w-md w-full p-8 relative shadow-2xl">
+            <button onclick="closeModal('authModal')" class="absolute top-6 right-6 text-gray-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-white/10 mb-6">
+                <button id="loginTabBtn" onclick="switchAuthTab('login')" class="flex-1 pb-3 text-sm font-bold text-gold-400 border-b-2 border-gold-500">Sign In</button>
+                <button id="signupTabBtn" onclick="switchAuthTab('signup')" class="flex-1 pb-3 text-sm font-semibold text-gray-400 hover:text-white">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Email Address</label>
+                    <input type="email" required placeholder="Enter email" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Password</label>
+                    <input type="password" required placeholder="Enter password" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-semibold py-3 rounded-xl transition text-sm uppercase tracking-wider shadow-lg">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Full Name</label>
+                    <input type="text" required placeholder="Enter full name" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Email Address</label>
+                    <input type="email" required placeholder="Enter email" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Password</label>
+                    <input type="password" required placeholder="Create password" class="w-full bg-[#0f1115] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-500">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-semibold py-3 rounded-xl transition text-sm uppercase tracking-wider shadow-lg">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#171a21] border border-gold-500/30 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div id="notifIcon" class="w-16 h-16 rounded-full bg-gold-500/20 text-gold-400 text-2xl flex items-center justify-center mx-auto mb-4 border border-gold-500/30">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="notifTitle" class="font-playfair text-xl font-bold text-white mb-2">Success!</h3>
+            <p id="notifMessage" class="text-gray-300 text-sm mb-6">Your action was completed successfully.</p>
+            <button onclick="closeModal('notificationModal')" class="w-full bg-gold-500 hover:bg-gold-600 text-white font-semibold py-2.5 rounded-xl transition text-sm">
+                Okay
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Code -->
+    <script>
+        // Toggle Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll helper
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Modal Controls
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function showNotification(title, message) {
+            document.getElementById('notifTitle').innerText = title;
+            document.getElementById('notifMessage').innerText = message;
+            openModal('notificationModal');
+        }
+
+        // Switch Auth Tabs
+        function switchAuthTab(tab) {
+            const loginTab = document.getElementById('loginTabBtn');
+            const signupTab = document.getElementById('signupTabBtn');
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+
+            if (tab === 'login') {
+                loginTab.className = "flex-1 pb-3 text-sm font-bold text-gold-400 border-b-2 border-gold-500";
+                signupTab.className = "flex-1 pb-3 text-sm font-semibold text-gray-400 hover:text-white";
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                signupTab.className = "flex-1 pb-3 text-sm font-bold text-gold-400 border-b-2 border-gold-500";
+                loginTab.className = "flex-1 pb-3 text-sm font-semibold text-gray-400 hover:text-white";
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+
+        // Quick Booking Handler
+        function handleQuickBooking(e) {
+            e.preventDefault();
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            
+            // Populate main booking form dates
+            document.getElementById('bookCheckIn').value = checkIn;
+            document.getElementById('bookCheckOut').value = checkOut;
+
+            scrollToSection('booking');
+            showNotification('Availability Checked', 'Rooms are available for your selected dates! Please complete your booking details below.');
+        }
+
+        // Select Room from cards
+        function selectRoom(roomName, price) {
+            document.getElementById('bookRoomType').value = roomName;
+            scrollToSection('booking');
+            showNotification('Room Selected', `You have selected ${roomName}. Please fill in your reservation details.`);
+        }
+
+        // Main Booking Handler
+        function handleMainBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('bookName').value;
+            const room = document.getElementById('bookRoomType').value;
+            showNotification('Booking Confirmed!', `Thank you ${name}! Your reservation for ${room} at Mano O Salwa Hotel, Ratanpur has been successfully submitted. We will contact you shortly.`);
+            document.getElementById('mainBookingForm').reset();
+        }
+
+        // Login Handler
+        function handleLogin(e) {
+            e.preventDefault();
+            closeModal('authModal');
+            showNotification('Welcome Back!', 'You have successfully signed in to your account.');
+        }
+
+        // Signup Handler
+        function handleSignup(e) {
+            e.preventDefault();
+            closeModal('authModal');
+            showNotification('Account Created!', 'Welcome to Mano O Salwa Hotel. Your account has been successfully created.');
+        }
+
+        // Contact Form Handler
+        function handleContactForm(e) {
+            e.preventDefault();
+            showNotification('Message Sent!', 'Thank you for contacting Mano O Salwa Hotel. Our concierge will get back to you soon.');
+            e.target.reset();
+        }
+
+        // Newsletter Handler
+        function handleNewsletter(e) {
+            e.preventDefault();
+            showNotification('Subscribed!', 'You have successfully subscribed to Mano O Salwa Hotel newsletter.');
+            e.target.reset();
+        }
+
+        // Set default dates for date inputs (today and tomorrow)
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const tomorrowDate = new Date();
+            tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+            const tomorrow = tomorrowDate.toISOString().split('T')[0];
+
+            if(document.getElementById('checkIn')) document.getElementById('checkIn').value = today;
+            if(document.getElementById('checkOut')) document.getElementById('checkOut').value = tomorrow;
+            if(document.getElementById('bookCheckIn')) document.getElementById('bookCheckIn').value = today;
+            if(document.getElementById('bookCheckOut')) document.getElementById('bookCheckOut').value = tomorrow;
+        });
+    </script>
+</body>
+</html>
